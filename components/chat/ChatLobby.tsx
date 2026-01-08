@@ -1,13 +1,6 @@
 "use client"
 
-import {
-    ChevronDown,
-    ChevronUp,
-    MessageSquare,
-    Search,
-    Trash2,
-    X,
-} from "lucide-react"
+import { ChevronDown, MessageSquare, Search, Trash2, X } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 import ExamplePanel from "@/components/chat-example-panel"
@@ -100,15 +93,15 @@ export function ChatLobby({
 
     // Show history + collapsible examples when there are sessions
     return (
-        <div className="py-6 px-2 animate-fade-in">
+        <div className="py-6 px-3 animate-fade-in">
             {/* Recent Chats Section */}
             <div className="mb-6">
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider px-1 mb-3">
+                <p className="text-xs font-semibold text-muted-foreground/70 uppercase tracking-widest px-1 mb-4">
                     {dict.sessionHistory?.recentChats || "Recent Chats"}
                 </p>
                 {/* Search Bar */}
-                <div className="relative mb-3">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <div className="relative mb-4">
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
                     <input
                         type="text"
                         placeholder={
@@ -117,19 +110,19 @@ export function ChatLobby({
                         }
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-border/60 bg-background focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+                        className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border-2 border-border/50 bg-background/80 backdrop-blur-sm focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary/40 transition-all duration-300 placeholder:text-muted-foreground/50"
                     />
                     {searchQuery && (
                         <button
                             type="button"
                             onClick={() => setSearchQuery("")}
-                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-muted transition-colors"
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-muted/80 transition-all duration-200"
                         >
-                            <X className="w-3 h-3 text-muted-foreground" />
+                            <X className="w-3.5 h-3.5 text-muted-foreground" />
                         </button>
                     )}
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                     {sessions
                         .filter((session) =>
                             session.title
@@ -142,7 +135,7 @@ export function ChatLobby({
                                 key={session.id}
                                 role="button"
                                 tabIndex={0}
-                                className="group w-full flex items-center gap-3 p-3 rounded-xl border border-border/60 bg-card hover:bg-accent/50 hover:border-primary/30 transition-all duration-200 cursor-pointer text-left"
+                                className="group w-full flex items-center gap-3.5 p-3.5 rounded-2xl border-2 border-border/50 bg-card/80 backdrop-blur-sm hover:bg-accent/60 hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-pointer text-left"
                                 onClick={() => onSelectSession(session.id)}
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter" || e.key === " ") {
@@ -152,25 +145,25 @@ export function ChatLobby({
                                 }}
                             >
                                 {session.thumbnailDataUrl ? (
-                                    <div className="w-12 h-12 shrink-0 rounded-lg border bg-white overflow-hidden">
+                                    <div className="w-14 h-14 shrink-0 rounded-xl border-2 border-border/40 bg-white overflow-hidden shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
                                         <Image
                                             src={session.thumbnailDataUrl}
                                             alt=""
-                                            width={48}
-                                            height={48}
+                                            width={56}
+                                            height={56}
                                             className="object-contain w-full h-full"
                                         />
                                     </div>
                                 ) : (
-                                    <div className="w-12 h-12 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center">
-                                        <MessageSquare className="w-5 h-5 text-primary" />
+                                    <div className="w-14 h-14 shrink-0 rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
+                                        <MessageSquare className="w-6 h-6 text-primary" />
                                     </div>
                                 )}
                                 <div className="min-w-0 flex-1">
-                                    <div className="text-sm font-medium truncate">
+                                    <div className="text-sm font-semibold truncate group-hover:text-primary transition-colors duration-200">
                                         {session.title}
                                     </div>
-                                    <div className="text-xs text-muted-foreground">
+                                    <div className="text-xs text-muted-foreground/70 mt-0.5">
                                         {formatSessionDate(
                                             session.updatedAt,
                                             dict.sessionHistory,
@@ -185,7 +178,7 @@ export function ChatLobby({
                                             setSessionToDelete(session.id)
                                             setDeleteDialogOpen(true)
                                         }}
-                                        className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
+                                        className="p-2 rounded-xl opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all duration-200"
                                         title={dict.common.delete}
                                     >
                                         <Trash2 className="w-4 h-4" />
@@ -199,7 +192,7 @@ export function ChatLobby({
                             .includes(searchQuery.toLowerCase()),
                     ).length === 0 &&
                         searchQuery && (
-                            <p className="text-sm text-muted-foreground text-center py-4">
+                            <p className="text-sm text-muted-foreground/70 text-center py-6 italic">
                                 {dict.sessionHistory?.noResults ||
                                     "No chats found"}
                             </p>
@@ -208,23 +201,23 @@ export function ChatLobby({
             </div>
 
             {/* Collapsible Examples Section */}
-            <div className="border-t border-border/50 pt-4">
+            <div className="border-t-2 border-border/30 pt-5">
                 <button
                     type="button"
                     onClick={() => setExamplesExpanded(!examplesExpanded)}
-                    className="w-full flex items-center justify-between px-1 py-2 text-xs font-medium text-muted-foreground uppercase tracking-wider hover:text-foreground transition-colors"
+                    className="w-full flex items-center justify-between px-1.5 py-2.5 text-xs font-semibold text-muted-foreground/70 uppercase tracking-widest hover:text-foreground transition-all duration-200 rounded-lg hover:bg-muted/50"
                 >
                     <span>
                         {dict.examples?.quickExamples || "Quick Examples"}
                     </span>
-                    {examplesExpanded ? (
-                        <ChevronUp className="w-4 h-4" />
-                    ) : (
+                    <div
+                        className={`transition-transform duration-300 ${examplesExpanded ? "rotate-180" : ""}`}
+                    >
                         <ChevronDown className="w-4 h-4" />
-                    )}
+                    </div>
                 </button>
                 {examplesExpanded && (
-                    <div className="mt-2">
+                    <div className="mt-3 animate-fade-in">
                         <ExamplePanel
                             setInput={setInput}
                             setFiles={setFiles}

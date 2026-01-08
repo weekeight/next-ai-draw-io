@@ -1,6 +1,6 @@
 "use client"
 
-import { Check, ChevronDown, ChevronUp, Copy, Cpu } from "lucide-react"
+import { Check, ChevronDown, Copy, Cpu } from "lucide-react"
 import type { Dispatch, SetStateAction } from "react"
 import { CodeBlock } from "@/components/code-block"
 import { isMxCellXmlComplete } from "@/lib/utils"
@@ -25,27 +25,27 @@ function OperationsDisplay({ operations }: { operations: DiagramOperation[] }) {
             {operations.map((op, index) => (
                 <div
                     key={`${op.operation}-${op.cell_id}-${index}`}
-                    className="rounded-lg border border-border/50 overflow-hidden bg-background/50"
+                    className="rounded-xl border-2 border-border/40 overflow-hidden bg-background/60 shadow-sm"
                 >
-                    <div className="px-3 py-1.5 bg-muted/40 border-b border-border/30 flex items-center gap-2">
+                    <div className="px-3.5 py-2 bg-muted/50 border-b border-border/30 flex items-center gap-2.5">
                         <span
-                            className={`text-[10px] font-medium uppercase tracking-wide ${
+                            className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                                 op.operation === "delete"
-                                    ? "text-red-600"
+                                    ? "text-red-700 bg-red-100"
                                     : op.operation === "add"
-                                      ? "text-green-600"
-                                      : "text-blue-600"
+                                      ? "text-green-700 bg-green-100"
+                                      : "text-blue-700 bg-blue-100"
                             }`}
                         >
                             {op.operation}
                         </span>
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs text-muted-foreground/80 font-mono">
                             cell_id: {op.cell_id}
                         </span>
                     </div>
                     {op.new_xml && (
-                        <div className="px-3 py-2">
-                            <pre className="text-[11px] font-mono text-foreground/80 bg-muted/30 rounded px-2 py-1.5 overflow-x-auto whitespace-pre-wrap break-all">
+                        <div className="px-3.5 py-2.5">
+                            <pre className="text-[11px] font-mono text-foreground/75 bg-muted/40 rounded-lg px-3 py-2 overflow-x-auto whitespace-pre-wrap break-all shadow-inner">
                                 {op.new_xml}
                             </pre>
                         </div>
@@ -119,30 +119,30 @@ export function ToolCallCard({
     }
 
     return (
-        <div className="my-3 rounded-xl border border-border/60 bg-muted/30 overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 bg-muted/50">
-                <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-md bg-primary/10 flex items-center justify-center">
-                        <Cpu className="w-3.5 h-3.5 text-primary" />
+        <div className="my-3 rounded-2xl border-2 border-border/50 bg-gradient-to-b from-muted/40 to-muted/20 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+            <div className="flex items-center justify-between px-4 py-3.5 bg-gradient-to-r from-muted/60 via-muted/50 to-muted/60">
+                <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center shadow-sm">
+                        <Cpu className="w-4 h-4 text-primary" />
                     </div>
-                    <span className="text-sm font-medium text-foreground/80">
+                    <span className="text-sm font-semibold text-foreground/85">
                         {getToolDisplayName(toolName)}
                     </span>
                 </div>
                 <div className="flex items-center gap-2">
                     {state === "input-streaming" && (
-                        <div className="h-4 w-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                        <div className="h-5 w-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                     )}
                     {state === "output-available" && (
                         <>
-                            <span className="text-xs font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
+                            <span className="text-xs font-semibold text-green-700 bg-green-100 px-2.5 py-1 rounded-full shadow-sm">
                                 {dict.tools.complete}
                             </span>
                             {isExpanded && (
                                 <button
                                     type="button"
                                     onClick={handleCopy}
-                                    className="p-1 rounded hover:bg-muted transition-colors"
+                                    className="p-1.5 rounded-lg hover:bg-muted/80 transition-all duration-200"
                                     title={
                                         copiedToolCallId === callId
                                             ? dict.chat.copied
@@ -168,11 +168,11 @@ export function ToolCallCard({
                                     toolName === "append_diagram") &&
                                 !isMxCellXmlComplete(input?.xml)
                             return isTruncated ? (
-                                <span className="text-xs font-medium text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded-full">
+                                <span className="text-xs font-semibold text-yellow-700 bg-yellow-100 px-2.5 py-1 rounded-full shadow-sm">
                                     Truncated
                                 </span>
                             ) : (
-                                <span className="text-xs font-medium text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                                <span className="text-xs font-semibold text-red-700 bg-red-100 px-2.5 py-1 rounded-full shadow-sm">
                                     Error
                                 </span>
                             )
@@ -181,19 +181,15 @@ export function ToolCallCard({
                         <button
                             type="button"
                             onClick={toggleExpanded}
-                            className="p-1 rounded hover:bg-muted transition-colors"
+                            className={`p-1.5 rounded-lg hover:bg-muted/80 transition-all duration-300 ${isExpanded ? "rotate-180" : ""}`}
                         >
-                            {isExpanded ? (
-                                <ChevronUp className="w-4 h-4 text-muted-foreground" />
-                            ) : (
-                                <ChevronDown className="w-4 h-4 text-muted-foreground" />
-                            )}
+                            <ChevronDown className="w-4 h-4 text-muted-foreground" />
                         </button>
                     )}
                 </div>
             </div>
             {input && isExpanded && (
-                <div className="px-4 py-3 border-t border-border/40 bg-muted/20">
+                <div className="px-4 py-3.5 border-t border-border/30 bg-background/50">
                     {typeof input === "object" && input.xml ? (
                         <CodeBlock code={input.xml} language="xml" />
                     ) : typeof input === "object" &&
@@ -218,7 +214,7 @@ export function ToolCallCard({
                         !isMxCellXmlComplete(input?.xml)
                     return (
                         <div
-                            className={`px-4 py-3 border-t border-border/40 text-sm ${isTruncated ? "text-yellow-600" : "text-red-600"}`}
+                            className={`px-4 py-3.5 border-t border-border/30 text-sm font-medium ${isTruncated ? "text-yellow-700 bg-yellow-50/50" : "text-red-700 bg-red-50/50"}`}
                         >
                             {isTruncated
                                 ? "Output truncated due to length limits. Try a simpler request or increase the maxOutputLength."
@@ -231,13 +227,13 @@ export function ToolCallCard({
                 toolName === "get_shape_library" &&
                 state === "output-available" &&
                 isExpanded && (
-                    <div className="px-4 py-3 border-t border-border/40">
-                        <div className="text-xs text-muted-foreground mb-2">
+                    <div className="px-4 py-3.5 border-t border-border/30 bg-background/50">
+                        <div className="text-xs text-muted-foreground/80 mb-2.5 font-medium">
                             Library loaded (
                             {typeof output === "string" ? output.length : 0}{" "}
                             chars)
                         </div>
-                        <pre className="text-xs bg-muted/50 p-2 rounded-md overflow-auto max-h-32 whitespace-pre-wrap">
+                        <pre className="text-xs bg-muted/60 p-3 rounded-xl overflow-auto max-h-32 whitespace-pre-wrap shadow-inner">
                             {typeof output === "string"
                                 ? output.substring(0, 800) +
                                   (output.length > 800 ? "\n..." : "")

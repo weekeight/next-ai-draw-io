@@ -1101,18 +1101,20 @@ export default function ChatPanel({
     // Collapsed view (desktop only)
     if (!isVisible && !isMobile) {
         return (
-            <div className="h-full flex flex-col items-center pt-4 bg-card border border-border/30 rounded-xl">
+            <div className="h-full flex flex-col items-center pt-4 bg-card/95 backdrop-blur-sm border border-border/40 rounded-2xl shadow-soft relative overflow-hidden">
+                {/* Subtle gradient */}
+                <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] to-transparent pointer-events-none" />
                 <ButtonWithTooltip
                     tooltipContent={dict.nav.showPanel}
                     variant="ghost"
                     size="icon"
                     onClick={onToggleVisibility}
-                    className="hover:bg-accent transition-colors"
+                    className="hover:bg-accent/80 hover:text-primary transition-all duration-200 rounded-xl relative z-10"
                 >
                     <PanelRightOpen className="h-5 w-5 text-muted-foreground" />
                 </ButtonWithTooltip>
                 <div
-                    className="text-sm font-medium text-muted-foreground mt-8 tracking-wide"
+                    className="text-sm font-semibold text-muted-foreground/80 mt-8 tracking-wider relative z-10"
                     style={{
                         writingMode: "vertical-rl",
                     }}
@@ -1127,10 +1129,13 @@ export default function ChatPanel({
     return (
         <div
             className={cn(
-                "h-full flex flex-col bg-card shadow-soft rounded-xl border border-border/30 relative",
+                "h-full flex flex-col bg-card/95 backdrop-blur-sm shadow-elevated rounded-2xl border border-border/40 relative overflow-hidden",
                 shouldAnimatePanel && "animate-slide-in-right",
             )}
         >
+            {/* Subtle gradient overlay at top */}
+            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary/[0.02] to-transparent pointer-events-none" />
+
             <Toaster
                 position="bottom-left"
                 richColors
@@ -1144,7 +1149,7 @@ export default function ChatPanel({
             />
             {/* Header */}
             <header
-                className={`${isMobile ? "px-3 py-2" : "px-5 py-4"} border-b border-border/50`}
+                className={`${isMobile ? "px-3 py-3" : "px-5 py-4"} border-b border-border/40 bg-gradient-to-r from-transparent via-primary/[0.02] to-transparent relative z-10`}
             >
                 <div className="flex items-center justify-between">
                     <button
@@ -1153,29 +1158,32 @@ export default function ChatPanel({
                         disabled={
                             status === "streaming" || status === "submitted"
                         }
-                        className="flex items-center gap-2 overflow-x-hidden hover:opacity-80 transition-opacity cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="group flex items-center gap-2.5 overflow-x-hidden hover:opacity-90 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         title={dict.nav.newChat}
                     >
-                        <div className="flex items-center gap-2">
-                            <Image
-                                src={
-                                    darkMode
-                                        ? "/favicon-white.svg"
-                                        : "/favicon.ico"
-                                }
-                                alt="Next AI Drawio"
-                                width={isMobile ? 24 : 28}
-                                height={isMobile ? 24 : 28}
-                                className="rounded flex-shrink-0"
-                            />
+                        <div className="flex items-center gap-2.5">
+                            <div className="relative">
+                                <div className="absolute inset-0 bg-primary/20 rounded-lg blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                <Image
+                                    src={
+                                        darkMode
+                                            ? "/favicon-white.svg"
+                                            : "/favicon.ico"
+                                    }
+                                    alt="Next AI Drawio"
+                                    width={isMobile ? 26 : 30}
+                                    height={isMobile ? 26 : 30}
+                                    className="rounded-lg flex-shrink-0 relative z-10 transition-transform duration-200 group-hover:scale-105"
+                                />
+                            </div>
                             <h1
-                                className={`${isMobile ? "text-sm" : "text-base"} font-semibold tracking-tight whitespace-nowrap`}
+                                className={`${isMobile ? "text-sm" : "text-base"} font-bold tracking-tight whitespace-nowrap bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text`}
                             >
                                 Next AI Drawio
                             </h1>
                         </div>
                     </button>
-                    <div className="flex items-center gap-1 justify-end overflow-visible">
+                    <div className="flex items-center gap-0.5 justify-end overflow-visible">
                         <ButtonWithTooltip
                             tooltipContent={dict.nav.newChat}
                             variant="ghost"
@@ -1184,10 +1192,10 @@ export default function ChatPanel({
                             disabled={
                                 status === "streaming" || status === "submitted"
                             }
-                            className="hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="hover:bg-accent/80 hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 rounded-xl"
                         >
                             <MessageSquarePlus
-                                className={`${isMobile ? "h-4 w-4" : "h-5 w-5"} text-muted-foreground`}
+                                className={`${isMobile ? "h-4 w-4" : "h-[18px] w-[18px]"} text-muted-foreground`}
                             />
                         </ButtonWithTooltip>
 
@@ -1196,22 +1204,22 @@ export default function ChatPanel({
                             variant="ghost"
                             size="icon"
                             onClick={() => setShowSettingsDialog(true)}
-                            className="hover:bg-accent"
+                            className="hover:bg-accent/80 hover:text-primary transition-all duration-200 rounded-xl"
                         >
                             <Settings
-                                className={`${isMobile ? "h-4 w-4" : "h-5 w-5"} text-muted-foreground`}
+                                className={`${isMobile ? "h-4 w-4" : "h-[18px] w-[18px]"} text-muted-foreground`}
                             />
                         </ButtonWithTooltip>
-                        <div className="hidden sm:flex items-center gap-2">
+                        <div className="hidden sm:flex items-center">
                             {!isMobile && (
                                 <ButtonWithTooltip
                                     tooltipContent={dict.nav.hidePanel}
                                     variant="ghost"
                                     size="icon"
-                                    className="hover:bg-accent"
+                                    className="hover:bg-accent/80 hover:text-primary transition-all duration-200 rounded-xl"
                                     onClick={onToggleVisibility}
                                 >
-                                    <PanelRightClose className="h-5 w-5 text-muted-foreground" />
+                                    <PanelRightClose className="h-[18px] w-[18px] text-muted-foreground" />
                                 </ButtonWithTooltip>
                             )}
                         </div>
@@ -1252,7 +1260,7 @@ export default function ChatPanel({
 
             {/* Input */}
             <footer
-                className={`${isMobile ? "p-2" : "p-4"} border-t border-border/50 bg-card/50`}
+                className={`${isMobile ? "p-3" : "p-4"} border-t border-border/40 bg-gradient-to-t from-card to-card/80 relative z-10`}
             >
                 <ChatInput
                     input={input}

@@ -38,7 +38,6 @@ import {
     replaceNodes,
     validateAndFixXml,
 } from "@/lib/utils"
-import ExamplePanel from "./chat-example-panel"
 
 // Helper to extract complete operations from streaming input
 function getCompleteOperations(
@@ -943,15 +942,15 @@ export function ChatMessageDisplay({
                                                     return (
                                                         <div
                                                             key={`${message.id}-content-${group.startIndex}`}
-                                                            className={`px-4 py-3 text-sm leading-relaxed ${
+                                                            className={`px-4 py-3.5 text-sm leading-relaxed transition-all duration-200 ${
                                                                 message.role ===
                                                                 "user"
-                                                                    ? "bg-primary text-primary-foreground rounded-2xl rounded-br-md shadow-sm"
+                                                                    ? "bg-gradient-to-br from-primary to-primary/90 text-primary-foreground rounded-2xl rounded-br-md shadow-md hover:shadow-lg"
                                                                     : message.role ===
                                                                         "system"
-                                                                      ? "bg-destructive/10 text-destructive border border-destructive/20 rounded-2xl rounded-bl-md"
-                                                                      : "bg-muted/60 text-foreground rounded-2xl rounded-bl-md"
-                                                            } ${message.role === "user" && isLastUserMessage && onEditMessage ? "cursor-pointer hover:opacity-90 transition-opacity" : ""} ${groupIndex > 0 ? "mt-3" : ""}`}
+                                                                      ? "bg-destructive/10 text-destructive border-2 border-destructive/20 rounded-2xl rounded-bl-md shadow-sm"
+                                                                      : "bg-gradient-to-br from-muted/70 to-muted/50 text-foreground rounded-2xl rounded-bl-md shadow-sm border border-border/30"
+                                                            } ${message.role === "user" && isLastUserMessage && onEditMessage ? "cursor-pointer hover:scale-[1.01] hover:shadow-lg transition-all duration-200" : ""} ${groupIndex > 0 ? "mt-3" : ""}`}
                                                             role={
                                                                 message.role ===
                                                                     "user" &&
@@ -1194,7 +1193,7 @@ export function ChatMessageDisplay({
                                     )}
                                     {/* Action buttons for assistant messages */}
                                     {message.role === "assistant" && (
-                                        <div className="flex items-center gap-1 mt-2">
+                                        <div className="flex items-center gap-0.5 mt-2.5 opacity-70 hover:opacity-100 transition-opacity duration-200">
                                             {/* Copy button */}
                                             <button
                                                 type="button"
@@ -1206,11 +1205,11 @@ export function ChatMessageDisplay({
                                                         ),
                                                     )
                                                 }
-                                                className={`p-1.5 rounded-lg transition-colors ${
+                                                className={`p-1.5 rounded-xl transition-all duration-200 ${
                                                     copiedMessageId ===
                                                     message.id
-                                                        ? "text-green-600 bg-green-100"
-                                                        : "text-muted-foreground/60 hover:text-foreground hover:bg-muted"
+                                                        ? "text-green-600 bg-green-100 shadow-sm"
+                                                        : "text-muted-foreground/60 hover:text-primary hover:bg-primary/10"
                                                 }`}
                                                 title={
                                                     copiedMessageId ===
@@ -1241,7 +1240,7 @@ export function ChatMessageDisplay({
                                                                 messageIndex,
                                                             )
                                                         }
-                                                        className="p-1.5 rounded-lg text-muted-foreground/60 hover:text-foreground hover:bg-muted transition-colors"
+                                                        className="p-1.5 rounded-xl text-muted-foreground/60 hover:text-primary hover:bg-primary/10 transition-all duration-200"
                                                         title={
                                                             dict.chat.regenerate
                                                         }
@@ -1250,7 +1249,7 @@ export function ChatMessageDisplay({
                                                     </button>
                                                 )}
                                             {/* Divider */}
-                                            <div className="w-px h-4 bg-border mx-1" />
+                                            <div className="w-px h-4 bg-border/60 mx-1.5" />
                                             {/* Thumbs up */}
                                             <button
                                                 type="button"
@@ -1260,10 +1259,10 @@ export function ChatMessageDisplay({
                                                         "good",
                                                     )
                                                 }
-                                                className={`p-1.5 rounded-lg transition-colors ${
+                                                className={`p-1.5 rounded-xl transition-all duration-200 ${
                                                     feedback[message.id] ===
                                                     "good"
-                                                        ? "text-green-600 bg-green-100"
+                                                        ? "text-green-600 bg-green-100 shadow-sm scale-105"
                                                         : "text-muted-foreground/60 hover:text-green-600 hover:bg-green-50"
                                                 }`}
                                                 title={dict.chat.goodResponse}
@@ -1279,10 +1278,10 @@ export function ChatMessageDisplay({
                                                         "bad",
                                                     )
                                                 }
-                                                className={`p-1.5 rounded-lg transition-colors ${
+                                                className={`p-1.5 rounded-xl transition-all duration-200 ${
                                                     feedback[message.id] ===
                                                     "bad"
-                                                        ? "text-red-600 bg-red-100"
+                                                        ? "text-red-600 bg-red-100 shadow-sm scale-105"
                                                         : "text-muted-foreground/60 hover:text-red-600 hover:bg-red-50"
                                                 }`}
                                                 title={dict.chat.badResponse}

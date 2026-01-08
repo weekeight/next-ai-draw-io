@@ -138,18 +138,20 @@ export const ReasoningTrigger = memo(
         return (
             <CollapsibleTrigger
                 className={cn(
-                    "flex w-full items-center gap-2 text-muted-foreground text-sm transition-colors hover:text-foreground",
+                    "group flex w-full items-center gap-2.5 text-muted-foreground text-sm transition-all duration-200 hover:text-foreground px-3 py-2 rounded-xl hover:bg-muted/50",
                     className,
                 )}
                 {...props}
             >
                 {children ?? (
                     <>
-                        <BrainIcon className="size-4" />
+                        <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-purple-500/20 to-blue-500/15 flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-200">
+                            <BrainIcon className="size-3.5 text-purple-500" />
+                        </div>
                         {getThinkingMessage(isStreaming, duration)}
                         <ChevronDownIcon
                             className={cn(
-                                "size-4 transition-transform",
+                                "size-4 transition-transform duration-300 ml-auto",
                                 isOpen ? "rotate-180" : "rotate-0",
                             )}
                         />
@@ -170,13 +172,15 @@ export const ReasoningContent = memo(
     ({ className, children, ...props }: ReasoningContentProps) => (
         <CollapsibleContent
             className={cn(
-                "mt-4 text-sm",
-                "data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=open]:slide-in-from-top-2 text-muted-foreground outline-none data-[state=closed]:animate-out data-[state=open]:animate-in",
+                "mt-3 text-sm",
+                "data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=open]:slide-in-from-top-2 text-muted-foreground/80 outline-none data-[state=closed]:animate-out data-[state=open]:animate-in",
                 className,
             )}
             {...props}
         >
-            <div className="whitespace-pre-wrap">{children}</div>
+            <div className="whitespace-pre-wrap bg-gradient-to-br from-muted/40 to-muted/20 rounded-xl px-4 py-3 border border-border/30 shadow-inner leading-relaxed">
+                {children}
+            </div>
         </CollapsibleContent>
     ),
 )
