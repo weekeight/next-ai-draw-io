@@ -315,9 +315,9 @@ export function ChatInput({
     return (
         <form
             onSubmit={onSubmit}
-            className={`w-full transition-all duration-200 ${
+            className={`w-full transition-all duration-300 ${
                 isDragging
-                    ? "ring-2 ring-primary ring-offset-2 rounded-2xl"
+                    ? "ring-2 ring-primary/60 ring-offset-2 ring-offset-background rounded-2xl scale-[1.01]"
                     : ""
             }`}
             onDragOver={handleDragOver}
@@ -326,7 +326,7 @@ export function ChatInput({
         >
             {/* File previews */}
             {files.length > 0 && (
-                <div className="mb-3">
+                <div className="mb-3 animate-fade-in">
                     <FilePreviewList
                         files={files}
                         onRemoveFile={handleRemoveFile}
@@ -334,7 +334,10 @@ export function ChatInput({
                     />
                 </div>
             )}
-            <div className="relative rounded-2xl border border-border bg-background shadow-sm focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary/50 transition-all duration-200">
+            <div className="relative rounded-2xl border-2 border-border/60 bg-background/80 backdrop-blur-sm shadow-sm hover:shadow-md focus-within:shadow-lg focus-within:ring-4 focus-within:ring-primary/10 focus-within:border-primary/40 transition-all duration-300">
+                {/* Subtle inner glow when focused */}
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-primary/[0.02] to-transparent pointer-events-none opacity-0 focus-within:opacity-100 transition-opacity duration-300" />
+
                 <Textarea
                     ref={textareaRef}
                     value={input}
@@ -344,11 +347,11 @@ export function ChatInput({
                     placeholder={dict.chat.placeholder}
                     disabled={isDisabled}
                     aria-label="Chat input"
-                    className="min-h-[60px] max-h-[200px] resize-none border-0 bg-transparent px-4 py-3 text-sm focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/60"
+                    className="min-h-[60px] max-h-[200px] resize-none border-0 bg-transparent px-4 py-3.5 text-sm focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/50 relative z-10"
                 />
 
-                <div className="flex items-center justify-end gap-1 px-3 py-2 border-t border-border/50">
-                    <div className="flex items-center gap-1 overflow-x-hidden">
+                <div className="flex items-center justify-end gap-1.5 px-3 py-2.5 border-t border-border/40 bg-muted/20 rounded-b-2xl">
+                    <div className="flex items-center gap-0.5 overflow-x-hidden">
                         <ButtonWithTooltip
                             type="button"
                             variant="ghost"
@@ -356,7 +359,7 @@ export function ChatInput({
                             onClick={() => setShowHistory(true)}
                             disabled={isDisabled || diagramHistory.length === 0}
                             tooltipContent={dict.chat.diagramHistory}
-                            className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                            className="h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200 rounded-lg"
                         >
                             <History className="h-4 w-4" />
                         </ButtonWithTooltip>
@@ -368,7 +371,7 @@ export function ChatInput({
                             onClick={() => setShowSaveDialog(true)}
                             disabled={isDisabled}
                             tooltipContent={dict.chat.saveDiagram}
-                            className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                            className="h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200 rounded-lg"
                         >
                             <Download className="h-4 w-4" />
                         </ButtonWithTooltip>
@@ -380,7 +383,7 @@ export function ChatInput({
                             onClick={triggerFileInput}
                             disabled={isDisabled}
                             tooltipContent={dict.chat.uploadFile}
-                            className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                            className="h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200 rounded-lg"
                         >
                             <ImageIcon className="h-4 w-4" />
                         </ButtonWithTooltip>
@@ -403,12 +406,12 @@ export function ChatInput({
                         disabled={isDisabled}
                         showUnvalidatedModels={showUnvalidatedModels}
                     />
-                    <div className="w-px h-5 bg-border mx-1" />
+                    <div className="w-px h-5 bg-border/60 mx-1" />
                     <Button
                         type="submit"
                         disabled={isDisabled || !input.trim()}
                         size="sm"
-                        className="h-8 px-4 rounded-xl font-medium shadow-sm"
+                        className="h-9 px-5 rounded-xl font-semibold shadow-md hover:shadow-lg disabled:shadow-none transition-all duration-200"
                         aria-label={
                             isDisabled ? dict.chat.sending : dict.chat.send
                         }
